@@ -1,0 +1,8 @@
+# Source book and working extracts — copyrighted, do not publish
+DalrympleWilliamTheAnarchy.pdf
+anarchy.txt
+*.pdf
+
+# OS cruft
+.DS_Store
+Thumbs.db

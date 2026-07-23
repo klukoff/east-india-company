@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Anarchy — A Visual Companion</title>
+<meta name="description" content="A visual companion to William Dalrymple's The Anarchy: The Relentless Rise of the East India Company. Made for a two-person book club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314100c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23c9a24a'%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:      #14100c;
+    --panel:   #1e1811;
+    --panel-2: #2a2117;
+    --ink:     #efe6d3;
+    --ink-dim: #b3a486;
+    --gold:    #c9a24a;
+    --gold-dk: #8a6d29;
+    --line:    #3a2f20;
+    --company: #c9a24a;  /* Corporate Power */
+    --mughal:  #9a86c8;  /* Mughal Twilight */
+    --war:     #b3543f;  /* War & Conquest */
+    --plunder: #6f9d6a;  /* Plunder & Famine */
+    --crimson: #9d332b;
+  }
+  html { scroll-behavior:smooth; }
+  body {
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #241a10 0%, rgba(36,26,16,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'EB Garamond', Georgia, 'Times New Roman', serif;
+    font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--gold); }
+
+  /* -------- ribbon -------- */
+  .ribbon {
+    height:10px;
+    background:repeating-linear-gradient(90deg, var(--gold-dk) 0 14px, #1a130b 14px 28px);
+    opacity:.85;
+  }
+
+  /* -------- header -------- */
+  header {
+    text-align:center; padding:34px 20px 26px;
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(201,162,74,.10), rgba(201,162,74,0) 70%),
+      linear-gradient(180deg, #1a140d, var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  header .emblem { width:112px; height:112px; filter:drop-shadow(0 3px 10px rgba(0,0,0,.6)); }
+  header h1 {
+    font-family:'Cinzel', serif; font-weight:700;
+    font-size:52px; letter-spacing:2px; line-height:1.05;
+    margin:8px 0 4px; color:var(--ink);
+  }
+  header h1 .the { display:block; font-size:20px; letter-spacing:6px; color:var(--gold); font-weight:500; margin-bottom:2px; }
+  header .sub { color:var(--ink-dim); font-size:19px; font-style:italic; max-width:640px; margin:6px auto 0; }
+  header .credit { color:var(--ink-dim); font-size:14px; max-width:660px; margin:14px auto 0; opacity:.85; }
+
+  /* -------- nav -------- */
+  nav {
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,16,12,.90); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:9px 12px 8px;
+  }
+  #navcats, #navtabs { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; align-items:center; }
+  #navtabs { margin-top:8px; }
+  .catbtn {
+    font-family:'Cinzel', serif; font-size:13px; letter-spacing:1px; text-transform:uppercase;
+    background:transparent; color:var(--ink-dim);
+    border:1px solid var(--line); border-radius:20px;
+    padding:6px 15px; cursor:pointer; transition:all .15s;
+  }
+  .catbtn:hover { color:var(--ink); border-color:var(--gold-dk); }
+  .catbtn.active { background:var(--gold); color:#241a0c; border-color:var(--gold); font-weight:700; }
+  #navtabs button[data-tab] {
+    display:none;
+    font-family:'EB Garamond', serif; font-size:16px;
+    background:transparent; color:var(--ink-dim);
+    border:1px solid transparent; border-radius:6px;
+    padding:4px 12px; cursor:pointer; transition:all .15s;
+  }
+  #navtabs button[data-tab].show { display:inline-block; }
+  #navtabs button[data-tab]:hover { color:var(--ink); }
+  #navtabs button[data-tab].active { color:var(--gold); border-color:var(--gold-dk); background:rgba(201,162,74,.08); }
+
+  /* -------- layout -------- */
+  main { max-width:1080px; margin:0 auto; padding:26px 20px 10px; }
+  section.tab { display:none; }
+  section.tab.visible { display:block; animation:fade .4s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  h2.tabtitle { font-family:'Cinzel', serif; font-size:30px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+  h2.tabtitle .fl { color:var(--gold); }
+  .intro { color:var(--ink-dim); max-width:820px; margin:0 0 22px; font-size:18px; }
+  .intro em { color:var(--ink); }
+
+  /* -------- theme chips -------- */
+  .themebar { display:flex; flex-wrap:wrap; gap:9px; margin:0 0 8px; align-items:center; }
+  .chip {
+    font-size:14px; letter-spacing:.5px;
+    background:var(--panel); color:var(--ink-dim);
+    border:1px solid var(--line); border-radius:20px;
+    padding:6px 14px; cursor:pointer; transition:all .15s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .chip .dot { width:11px; height:11px; border-radius:50%; }
+  .chip:hover { color:var(--ink); }
+  .chip.on { color:var(--ink); border-color:currentColor; background:var(--panel-2); }
+  .chip.clearchip { color:var(--ink-dim); border-style:dashed; }
+  .theme-essay {
+    background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--gold);
+    border-radius:8px; padding:14px 18px; margin:10px 0 18px; font-size:17px;
+  }
+  .theme-essay .lead { color:var(--gold); font-family:'Cinzel',serif; font-size:15px; letter-spacing:.5px; display:block; margin-bottom:6px; }
+  .theme-essay.hidden { display:none; }
+
+  /* -------- timeline -------- */
+  .tl { position:relative; margin:10px 0 30px; padding-left:26px; }
+  .tl::before { content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--gold-dk), var(--line)); }
+  .era { font-family:'Cinzel',serif; color:var(--gold); font-size:15px; letter-spacing:1px; text-transform:uppercase; margin:22px 0 8px -26px; padding-left:26px; }
+  .ev { position:relative; margin:0 0 12px; cursor:pointer; transition:opacity .25s; }
+  .ev .node { position:absolute; left:-24px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--gold); border:2px solid var(--bg); box-shadow:0 0 0 2px var(--gold-dk); }
+  .ev .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:11px 15px; transition:border-color .2s, background .2s; }
+  .ev:hover .card { border-color:var(--gold-dk); background:var(--panel-2); }
+  .ev .yr { font-family:'Cinzel',serif; color:var(--gold); font-size:15px; font-weight:700; margin-right:8px; }
+  .ev .ttl { font-weight:600; color:var(--ink); }
+  .ev .ch { float:right; font-size:12px; color:var(--ink-dim); border:1px solid var(--line); border-radius:10px; padding:1px 8px; margin-left:8px; }
+  .ev .tags { margin-top:5px; display:flex; gap:6px; flex-wrap:wrap; }
+  .ev .tag { font-size:11.5px; letter-spacing:.4px; padding:1px 8px; border-radius:9px; border:1px solid; opacity:.9; }
+  .ev .why { max-height:0; overflow:hidden; transition:max-height .3s ease, margin .3s, opacity .3s; opacity:0; color:var(--ink-dim); font-size:16.5px; }
+  .ev.open .why { max-height:340px; opacity:1; margin-top:9px; padding-top:9px; border-top:1px dashed var(--line); }
+  .ev.dimmed { opacity:.22; }
+  .ev.flash .card { border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,162,74,.4); }
+
+  /* -------- parallel world timeline -------- */
+  .wtl { position:relative; margin:14px auto 30px; max-width:960px; }
+  .wtl::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:linear-gradient(var(--gold-dk), var(--line)); }
+  .wrow { display:flex; width:100%; margin-bottom:14px; position:relative; }
+  .wev { width:46%; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; cursor:pointer; transition:all .2s; }
+  .wev:hover { border-color:var(--gold-dk); background:var(--panel-2); }
+  .wev .yr { font-family:'Cinzel',serif; color:var(--gold); font-weight:700; font-size:14px; }
+  .wev .ttl { font-weight:600; }
+  .wev .why { font-size:15.5px; color:var(--ink-dim); margin-top:5px; }
+  .wev .tie { font-size:13.5px; color:var(--gold); margin-top:7px; display:block; }
+  .wrow.p { justify-content:flex-start; }
+  .wrow.w { justify-content:flex-end; }
+  .wrow .dot { position:absolute; left:50%; top:14px; width:12px; height:12px; margin-left:-6px; border-radius:50%; border:2px solid var(--bg); }
+  .wrow.p .dot { background:var(--gold); box-shadow:0 0 0 2px var(--gold-dk); }
+  .wrow.w .dot { background:var(--ink-dim); box-shadow:0 0 0 2px var(--line); }
+  .wev.pana { border-left:3px solid var(--gold); }
+  .wcatbar { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:6px; }
+  .wev.dimmed { opacity:.2; }
+  .wlabels { display:flex; justify-content:space-between; max-width:960px; margin:0 auto 4px; font-family:'Cinzel',serif; font-size:13px; letter-spacing:1px; color:var(--ink-dim); }
+  .wlabels .l { color:var(--gold); }
+
+  /* -------- generic cards / grids -------- */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:14px; margin:8px 0 26px; }
+  .pcard { background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:15px 17px; transition:all .2s; }
+  .pcard.key { border-color:var(--gold-dk); box-shadow:inset 0 0 0 1px rgba(201,162,74,.18); }
+  .pcard h3 { font-family:'Cinzel',serif; font-size:18px; color:var(--ink); margin-bottom:2px; }
+  .pcard .role { color:var(--gold); font-size:13.5px; letter-spacing:.5px; margin-bottom:8px; }
+  .pcard .body { color:var(--ink-dim); font-size:16px; }
+  .pcard .people { margin-top:9px; font-size:15px; }
+  .pcard .people b { color:var(--ink); font-weight:600; }
+  .pcard .people .yr { color:var(--gold); font-size:13px; }
+
+  /* -------- controls (map / battle / power sliders) -------- */
+  .controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 12px; }
+  .controls input[type=range] { flex:1; min-width:180px; accent-color:var(--gold); }
+  .stepbtn { background:var(--panel-2); color:var(--ink); border:1px solid var(--line); border-radius:6px; width:38px; height:34px; font-size:18px; cursor:pointer; }
+  .stepbtn:hover { border-color:var(--gold); }
+  .stageyear { font-family:'Cinzel',serif; font-size:22px; color:var(--gold); min-width:74px; text-align:center; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 10px; }
+  .yrchip { font-size:13px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:3px 11px; cursor:pointer; color:var(--ink-dim); }
+  .yrchip.on { background:var(--gold); color:#241a0c; border-color:var(--gold); font-weight:700; }
+  .stageinfo { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:8px; padding:13px 17px; margin-top:8px; }
+  .stageinfo h4 { font-family:'Cinzel',serif; color:var(--ink); font-size:18px; margin-bottom:4px; }
+  .stageinfo p { color:var(--ink-dim); font-size:16.5px; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13.5px; color:var(--ink-dim); margin:10px 0; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:13px; height:13px; border-radius:3px; display:inline-block; }
+  .svgwrap { background:linear-gradient(180deg,#15110b,#100d09); border:1px solid var(--line); border-radius:12px; padding:6px; overflow:hidden; }
+  .svgwrap svg { width:100%; height:auto; display:block; }
+  .note { font-size:13px; color:var(--ink-dim); opacity:.8; margin:10px 0 4px; font-style:italic; }
+
+  /* -------- battle / power svg element styling -------- */
+  #btlsvg .unit, #pwrsvg .actor, #pwrsvg .edge, #btlsvg .arrow { transition:all .6s cubic-bezier(.4,0,.2,1); }
+  .pill { display:inline-block; font-size:13px; border:1px solid var(--line); border-radius:12px; padding:2px 10px; margin:2px 4px 2px 0; color:var(--ink-dim); }
+
+  /* -------- footer -------- */
+  footer { text-align:center; color:var(--ink-dim); font-size:13.5px; padding:26px 20px 54px; border-top:1px solid var(--line); line-height:1.7; }
+  footer .g { color:var(--gold); }
+
+  /* -------- responsive -------- */
+  @media (max-width:680px) {
+    header h1 { font-size:36px; }
+    .wev { width:47%; }
+    .wtl::before { left:9px; }
+    .wrow.p, .wrow.w { justify-content:flex-end; }
+    .wev { width:calc(100% - 26px); }
+    .wrow .dot { left:9px; }
+    .wlabels { display:none; }
+    main { padding:20px 14px; }
+    h2.tabtitle { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<header>
+  <svg class="emblem" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="East Indiaman ship emblem">
+    <g fill="none" stroke="#c9a24a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="60" r="55" opacity=".55"/>
+      <circle cx="60" cy="60" r="49" opacity=".3" stroke-width="0.7"/>
+      <!-- sun rays behind -->
+      <g opacity=".28" stroke-width="0.8">
+        <line x1="60" y1="16" x2="60" y2="26"/><line x1="82" y1="22" x2="78" y2="31"/>
+        <line x1="38" y1="22" x2="42" y2="31"/><line x1="98" y1="40" x2="90" y2="45"/>
+        <line x1="22" y1="40" x2="30" y2="45"/>
+      </g>
+    </g>
+    <!-- sea -->
+    <g stroke="#c9a24a" fill="none" stroke-linecap="round">
+      <path d="M20,86 Q34,81 48,86 T76,86 T104,86" stroke-width="1.4" opacity=".9"/>
+      <path d="M26,93 Q40,89 54,93 T82,93" stroke-width="1" opacity=".55"/>
+    </g>
+    <!-- hull -->
+    <path d="M30,80 L90,80 Q83,90 60,90 Q37,90 30,80 Z" fill="#c9a24a" opacity=".9"/>
+    <!-- masts -->
+    <g stroke="#c9a24a" stroke-width="1.5" stroke-linecap="round">
+      <line x1="44" y1="80" x2="44" y2="30"/>
+      <line x1="60" y1="80" x2="60" y2="22"/>
+      <line x1="76" y1="80" x2="76" y2="30"/>
+      <line x1="30" y1="80" x2="90" y2="80"/>
+    </g>
+    <!-- sails (bellied) -->
+    <g fill="#c9a24a" opacity=".82">
+      <path d="M44,34 Q58,40 44,50 Q34,42 44,34 Z"/>
+      <path d="M44,54 Q60,60 44,72 Q32,63 44,54 Z"/>
+      <path d="M60,26 Q76,33 60,45 Q46,36 60,26 Z"/>
+      <path d="M60,49 Q78,56 60,71 Q44,61 60,49 Z"/>
+      <path d="M76,34 Q90,41 76,50 Q66,42 76,34 Z"/>
+      <path d="M76,54 Q92,60 76,72 Q64,63 76,54 Z"/>
+    </g>
+    <!-- pennants -->
+    <g stroke="#c9a24a" stroke-width="1.2" fill="none">
+      <path d="M60,22 l10,-3 -4,3 4,3 z" fill="#c9a24a"/>
+    </g>
+  </svg>
+  <h1><span class="the">The</span>ANARCHY</h1>
+  <p class="sub">A visual companion to William Dalrymple's history of the East India Company, 1599&ndash;1803</p>
+  <p class="credit">Made for a two-person book club. Page numbers vary by edition; chapter tags refer to Dalrymple's nine chapters. Every interpretation here is a compression of his; the errors of squeezing are the companion's, not his.</p>
+</header>
+
+<nav id="nav">
+  <div id="navcats">
+    <button class="catbtn active" data-cat="story">Story &amp; People</button>
+    <button class="catbtn" data-cat="maps">Maps &amp; Battles</button>
+    <button class="catbtn" data-cat="power">Power</button>
+  </div>
+  <div id="navtabs">
+    <button data-tab="timeline" data-cat="story" class="active">Timeline</button>
+    <button data-tab="world" data-cat="story">The Wider World</button>
+    <button data-tab="powers" data-cat="story">The Powers</button>
+    <button data-tab="nawabs" data-cat="story">Bengal's Nawabs</button>
+    <button data-tab="expansion" data-cat="maps">The Company's Reach</button>
+    <button data-tab="battles" data-cat="maps">Battles</button>
+    <button data-tab="whorules" data-cat="power">Who Rules India?</button>
+  </div>
+</nav>
+
+<main>
+  <section class="tab visible" id="tab-timeline">
+    <h2 class="tabtitle">Time<span class="fl">line</span></h2>
+    <p class="intro">Click a theme to follow one of Dalrymple's arguments across two centuries; click any event for why it matters. His core claim: the conquest of India was carried out not by a nation but by <em>a dangerously unregulated private company</em>, headquartered in one small London office five windows wide.</p>
+    <div class="themebar" id="themebar"></div>
+    <div class="theme-essay hidden" id="themeEssay"></div>
+    <div class="tl" id="timeline"></div>
+  </section>
+
+  <section class="tab" id="tab-world">
+    <h2 class="tabtitle">The Wider <span class="fl">World</span></h2>
+    <p class="intro">The Company's rise did not happen in a sealed room. Here are the same decades with the Company's story down one side and the world's down the other: the wars, revolutions and ideas the rest of the planet was living through at the same moment. Gold threads lead back into the main story.</p>
+    <div class="wcatbar" id="wcatbar"></div>
+    <div class="wlabels"><span class="l">The Company &amp; India</span><span>The wider world</span></div>
+    <div class="wtl" id="worldline"></div>
+  </section>
+
+  <section class="tab" id="tab-powers">
+    <h2 class="tabtitle">The <span class="fl">Powers</span></h2>
+    <p class="intro">When the Mughal Empire cracked apart after 1707, its provinces and rivals became a board of contending powers, a scatter of successor states, warlords and bankers. The Company played them against one another until it had swallowed them all. Here is the cast.</p>
+    <div class="grid" id="powers"></div>
+  </section>
+
+  <section class="tab" id="tab-nawabs">
+    <h2 class="tabtitle">Bengal's <span class="fl">Nawabs</span></h2>
+    <p class="intro">Bengal was the richest province in India, and its throne became the Company's cash machine. Watch the chain of nawabs after 1756: each coup a transaction, each new ruler paying for a throne he could not keep, until the office itself was hollowed out and the Company collected the taxes directly.</p>
+    <div id="nawabs"></div>
+  </section>
+
+  <section class="tab" id="tab-expansion">
+    <h2 class="tabtitle">The Company's <span class="fl">Reach</span></h2>
+    <p class="intro">From four coastal trading posts to the paramount power of the subcontinent in under fifty years. Drag the slider to watch the Company's grip spread outward from the sea, and see the fragmented India of rival powers it grew into.</p>
+    <div class="controls" id="mapctrls"></div>
+    <div class="chips" id="mapchips"></div>
+    <div class="svgwrap" id="mapsvg"></div>
+    <div class="legend" id="maplegend"></div>
+    <div class="stageinfo" id="mapinfo"></div>
+    <p class="note">Schematic, not survey: the coastline and regions are stylised to show the shape of the Company's expansion, not exact borders. Territory shading marks effective control or dominance, which was always messier on the ground than any single colour.</p>
+  </section>
+
+  <section class="tab" id="tab-battles">
+    <h2 class="tabtitle">Bat<span class="fl">tles</span></h2>
+    <p class="intro">Dalrymple keeps reminding us how contingent the conquest was, how often it turned on treachery, weather or an afternoon's luck. Six of those days, drawn as moving sketches: pick a battle, then step through its phases. Arrows show what each side was trying to do.</p>
+    <div class="chips" id="btlpick"></div>
+    <div class="controls" id="btlctrls"></div>
+    <div class="svgwrap" id="btlsvg"></div>
+    <div class="legend" id="btllegend"></div>
+    <div class="stageinfo" id="btlinfo"></div>
+    <p class="note">Sketches, not surveys: positions and distances are schematic, simplified from the standard accounts to show each battle's shape and turning point.</p>
+  </section>
+
+  <section class="tab" id="tab-whorules">
+    <h2 class="tabtitle">Who Rules <span class="fl">India?</span></h2>
+    <p class="intro">India in this period had no single ruler, only a shifting balance of forces. Drag the slider and watch it move: circles grow and shrink with each power's real weight, arrows say who could compel whom, and the coin marks who was paying for the armies. Click any circle for what its power rested on.</p>
+    <div class="controls" id="pwrctrls"></div>
+    <div class="chips" id="pwrchips"></div>
+    <div class="svgwrap" id="pwrsvg"></div>
+    <div class="legend" id="pwrlegend"></div>
+    <div class="stageinfo" id="pwrinfo"></div>
+    <p class="note">A reading aid, not a measurement: circle sizes compress Dalrymple's account of who could actually compel whom at each date. Arrows show only the defining relationships of each moment.</p>
+  </section>
+</main>
+
+<div class="ribbon"></div>
+<footer>
+  <span class="g">&#9875;</span> Companion to <em>The Anarchy: The Relentless Rise of the East India Company</em> by William Dalrymple (Bloomsbury, 2019). <span class="g">&#9875;</span><br>
+  All interpretations are summarised from Dalrymple; errors of compression are the companion's, not his.<br>
+  Quotations are from the book and the primary sources he cites (Ghulam Hussain Khan, Jean Law, Company records, and others).<br>
+  Made for a two-person book club, as a sequel to the <em>Iron Kingdom</em> companion.
+</footer>
+
+<script>
+/* ============================================================
+   THE ANARCHY — a visual companion. Single file, no libraries.
+   Every view is built by a render function that stamps out
+   inline SVG or HTML via innerHTML.
+   ============================================================ */
+
+/* ---------- THEMES (Dalrymple's arguments) ---------- */
+const THEMES = {
+  company: { name:"Corporate Power", color:"var(--company)",
+    thesis:"A joint-stock corporation, not a king or a country, conquered India.",
+    essay:"The through-line of the book. The East India Company was chartered in 1600 as a trading firm with shareholders and a monopoly, and it was that same for-profit corporation, not the British Crown, that seized Bengal, collected the taxes of twenty million people, ran the first great corporate bailout, and finally ruled most of the subcontinent from a boardroom in the City of London. Dalrymple's warning is modern: a company grew powerful enough to conquer a nation while answering only to its shareholders." },
+  mughal: { name:"Mughal Twilight", color:"var(--mughal)",
+    thesis:"The Company rose into the vacuum left by the Mughal Empire's collapse.",
+    essay:"The Company did not conquer a strong, unified India. It moved into the wreckage of one. Aurangzeb's death in 1707, then Nader Shah's sack of Delhi in 1739, shattered Mughal power and opened the 'anarchy' of the title, a scramble of successor states. The emperor Shah Alam, blinded and beggared, is the book's tragic centre: a man of real culture and courage presiding over the ruin of his ancestors' empire." },
+  war: { name:"War & Conquest", color:"var(--war)",
+    thesis:"Small, European-drilled sepoy armies toppled far larger Indian forces.",
+    essay:"The Company's edge was military technique, not numbers: disciplined infantry volleys, field artillery, and Indian sepoys drilled in the European manner and paid on time. From Plassey to Assaye, a few thousand Company troops repeatedly beat armies many times their size, though Pollilur showed the outcome was never guaranteed. Much of the fighting was Indian soldiers, hired by a British corporation, against other Indians." },
+  plunder: { name:"Plunder & Famine", color:"var(--plunder)",
+    thesis:"Conquest was for profit, and the profit came out of Bengal, at a terrible price.",
+    essay:"'Loot' entered English from Hindustani in exactly this period. The point of it all was extraction: the plunder of Plassey, the tax revenues of the Diwani, the private fortunes of the 'nabobs'. When drought struck Bengal in 1769, the Company kept collecting taxes and its men speculated in grain; perhaps a fifth of the province, over a million people, starved. The famine and the Company's near-bankruptcy in 1772 exposed the human cost of profit-driven rule." },
+};
+const THEME_ORDER = ["company","mughal","war","plunder"];
+
+/* ---------- MAIN TIMELINE ---------- */
+const ERAS = [
+  { from:1599, label:"A company is chartered (1599–1707)" },
+  { from:1739, label:"The anarchy opens (1739–1756)" },
+  { from:1757, label:"The conquest of Bengal (1757–1772)" },
+  { from:1773, label:"A company reined in, and unleashed (1773–1803)" },
+];
+const EVENTS = [
+  { y:1599, s:1599.7, t:"The Company is founded", ch:"Ch 1", th:["company"],
+    why:"On 24 September 1599, London merchants met at the Founders' Hall to petition for a monopoly on eastern trade. A few streets away Shakespeare was drafting Hamlet. The subscription raised that day seeded what became the most powerful corporation in history." },
+  { y:1600, s:1600.9, t:"A royal charter, with the right to wage war", ch:"Ch 1", th:["company"],
+    why:"On 31 December 1600 Elizabeth I granted the Company a monopoly on all trade east of the Cape of Good Hope and the right to wage war. A corporation was licensed to use violence from the day it was born." },
+  { y:1602, s:1602.3, t:"First blood at sea", ch:"Ch 1", th:["company","war"],
+    why:"On its maiden voyage the Company boarded and captured a Portuguese vessel. The trading firm drew blood before it had built a single warehouse." },
+  { y:1615, s:1615.0, t:"A foot in the door at Surat", ch:"Ch 1", th:["company"],
+    why:"Sir Thomas Roe's embassy to the emperor Jahangir won a secure trading base on the west coast. To the Mughals, the English were minor, faintly comic supplicants at the edge of a superpower that produced a quarter of the world's manufacturing." },
+  { y:1639, s:1639.0, t:"Madras", ch:"Ch 1", th:["company"],
+    why:"The Company leased a strip of the Coromandel coast and built Fort St George, its first fortified Indian foothold, later the base for the young Robert Clive." },
+  { y:1690, s:1690.0, t:"Calcutta", ch:"Ch 1", th:["company"],
+    why:"Job Charnock founded a trading post on the Hughli that grew into Calcutta, the Company's stronghold in Bengal, the richest province of the Mughal Empire. Three fortified port-cities now anchored its trade." },
+  { y:1707, s:1707.0, t:"Aurangzeb dies", ch:"Intro", th:["mughal"],
+    why:"The last powerful Mughal emperor died after a ruinous 26-year war in the Deccan that overstretched the empire. Within a generation his vast dominion began splintering into rival successor states." },
+  { y:1739, s:1739.0, t:"Nader Shah sacks Delhi", ch:"Ch 2", th:["mughal"],
+    why:"The Persian warlord crushed the Mughal army at Karnal, then looted Delhi and carried off the Peacock Throne and the Koh-i-Noor. The empire was left bankrupt and broken beyond repair. This is the 'anarchy' the Company would exploit." },
+  { y:1744, s:1744.0, t:"Anglo-French wars in the south", ch:"Ch 3", th:["war"],
+    why:"The Carnatic Wars pitted the Company against Dupleix's French. Both sides discovered that small, disciplined, European-drilled sepoy armies could scatter far larger Indian forces. A Madras clerk named Robert Clive found his talent for war." },
+  { y:1756, s:1756.0, t:"The Black Hole, and the fall of Calcutta", ch:"Ch 3", th:["war"],
+    why:"The new Nawab of Bengal, Siraj ud-Daula, stormed the Company's Calcutta and packed prisoners into a stifling cell overnight. The deaths, real but wildly exaggerated in the retelling, became the pretext for conquest." },
+  { y:1757, s:1757.0, t:"Plassey", ch:"Ch 4", th:["war","company","plunder"],
+    why:"On 23 June, Clive won Bengal less by battle than by bribe: he secretly agreed to make the commander Mir Jafar nawab, a plot financed by the Jagat Seth bankers and sealed with a forged treaty. Siraj's huge army barely fought. Clive walked away one of the richest men in Europe." },
+  { y:1760, s:1760.0, t:"Mir Qasim installed", ch:"Ch 5", th:["company"],
+    why:"The Company deposed its own puppet Mir Jafar for the abler Mir Qasim, who paid handsomely for the throne. Each coup in Bengal was, at bottom, a transaction." },
+  { y:1761, s:1761.0, t:"Panipat", ch:"Ch 5", th:["mughal","war"],
+    why:"Far to the north, Ahmad Shah Durrani's Afghans annihilated the Maratha army at the Third Battle of Panipat. The one Indian power that might have refilled the Mughal vacuum was gutted at the worst possible moment for India, the best for the Company." },
+  { y:1764, s:1764.8, t:"Buxar", ch:"Ch 5", th:["war"],
+    why:"On 22 October the Company's 7,000 men defeated the combined armies of the Mughal emperor Shah Alam, the Nawab of Awadh and the deposed Mir Qasim. More decisive than Plassey, Buxar made the Company the dominant military power in northern India." },
+  { y:1765, s:1765.0, t:"The Diwani", ch:"Ch 5", th:["company","plunder"],
+    why:"In August the defeated Shah Alam signed away the right to collect the taxes of Bengal, Bihar and Orissa to the Company, an 'involuntary privatisation' of an empire's revenues. Tax-farming for twenty million people was subcontracted to a corporation with its own army. Adam Smith called it 'a strange absurdity'." },
+  { y:1769, s:1769.5, t:"The Great Bengal Famine", ch:"Ch 6", th:["plunder"],
+    why:"Drought met relentless Company revenue extraction. Perhaps a fifth of Bengal, over a million people, starved, while the Company kept collecting taxes and its servants speculated in rice. Mughal-era famine relief had been dismantled; the corporation's dividend was not." },
+  { y:1772, s:1772.0, t:"The bailout", ch:"Ch 6", th:["company","plunder"],
+    why:"The Company that had just looted Bengal overreached and its share price collapsed. On 15 July 1772 it begged Parliament for rescue and received the first great corporate bailout, a company 'too big to fail' bringing the British economy to the brink." },
+  { y:1773, s:1773.0, t:"The Regulating Act; Hastings takes charge", ch:"Ch 6", th:["company"],
+    why:"Alarmed, Parliament began to leash the Company. Warren Hastings became the first Governor-General, an Indophile scholar tasked with actually governing the empire the Company had stumbled into acquiring." },
+  { y:1780, s:1780.0, t:"Pollilur", ch:"Ch 7", th:["war"],
+    why:"Haidar Ali and Tipu Sultan of Mysore, using French drill and iron-cased rockets, destroyed a Company army. It was the worst defeat the Company ever suffered in India, and proof that its rise was never inevitable." },
+  { y:1784, s:1784.0, t:"Pitt's India Act", ch:"Ch 7", th:["company"],
+    why:"A government Board of Control was set over the Company's political affairs. The corporation was fusing, step by step, into an arm of the British state." },
+  { y:1787, s:1787.0, t:"The desolation of Delhi", ch:"Ch 7", th:["mughal"],
+    why:"The Rohilla warlord Ghulam Qadir seized the Red Fort, tortured the imperial family and personally blinded the old emperor Shah Alam. The Mughal capital reached its lowest point, later avenged by the Marathas." },
+  { y:1788, s:1788.0, t:"The impeachment of Warren Hastings", ch:"Ch 8", th:["company"],
+    why:"Parliament put Hastings on trial for years over Company misrule, with Edmund Burke prosecuting. He was finally acquitted in 1795, but the spectacle forced Britain to reckon publicly with what its corporation had done in its name." },
+  { y:1792, s:1792.0, t:"Tipu humbled", ch:"Ch 8", th:["war"],
+    why:"Cornwallis's Triple Alliance with the Marathas and Hyderabad forced Tipu to cede half his kingdom and surrender two young sons as hostages, a humiliation Tipu never forgot or forgave." },
+  { y:1799, s:1799.0, t:"Seringapatam", ch:"Ch 9", th:["war"],
+    why:"With Napoleon in Egypt and dreaming of India, Wellesley's armies stormed Tipu's island capital and killed him in the breach. Mysore, the Company's most dangerous Indian rival, was destroyed and French influence in the south ended." },
+  { y:1803, s:1803.0, t:"The Company takes Delhi", ch:"Ch 9", th:["war","company"],
+    why:"In the Second Anglo-Maratha War, Arthur Wellesley won at Assaye and Lord Lake took Delhi, capturing the blind Shah Alam as a pensioner. A private army of nearly 200,000, twice the size of the British Crown's, now ruled most of the subcontinent for its shareholders." },
+];
+
+/* ---------- WIDER WORLD ---------- */
+const WCATS = {
+  britain: { name:"Britain", color:"#6f9d6a" },
+  war:     { name:"World wars", color:"#b3543f" },
+  america: { name:"The Americas", color:"#c9a24a" },
+  europe:  { name:"Revolution", color:"#9a86c8" },
+  culture: { name:"Ideas & culture", color:"#5f97a8" },
+};
+const WORLD = [
+  { y:1600, s:1600.0, cat:"culture", t:"Shakespeare's London", why:"As the Company was chartered, Shakespeare was writing Hamlet. England was a marginal, rain-soaked kingdom on the edge of Europe, producing perhaps 3% of the world's manufactured goods to Mughal India's roughly 25%.", tie:"The Company is founded (1599–1600)", link:1599.7 },
+  { y:1607, s:1607.0, cat:"america", t:"Jamestown", why:"England planted its first permanent American colony the same decade it first reached for the Indies, two ventures of the same restless, cash-hungry age." },
+  { y:1649, s:1649.0, cat:"britain", t:"Charles I beheaded", why:"England executed its king and briefly became a republic. Through every convulsion of British politics, the Company kept trading and kept its charter." },
+  { y:1707, s:1707.2, cat:"britain", t:"Great Britain is created", why:"The Union of England and Scotland made 'Great Britain' the very year Aurangzeb died in the Deccan. One empire was being assembled as another began to crack.", tie:"Aurangzeb dies (1707)", link:1707.0 },
+  { y:1756, s:1756.5, cat:"war", t:"The Seven Years' War", why:"Britain and France fought the first true world war, across Europe, America and Asia. Its Indian theatre was fought by the Company; Plassey was, in effect, one front of a global conflict.", tie:"Plassey (1757)", link:1757.0 },
+  { y:1770, s:1770.2, cat:"america", t:"American colonists resist taxes", why:"Boston was already in ferment over British taxation. The tea the colonists would soon destroy was the Company's, held in its warehouses and pushed on America to rescue its finances." },
+  { y:1773, s:1773.5, cat:"america", t:"The Boston Tea Party", why:"To save the bailed-out Company, Parliament let it dump cheap tea on the American market. Colonists threw it into the harbour. The Company helped light the fuse of the American Revolution.", tie:"The bailout (1772)", link:1772.0 },
+  { y:1776, s:1776.0, cat:"america", t:"American independence declared", why:"As Britain began to lose thirteen colonies in the west, its corporation was gaining an empire in the east. The balance of British power was tilting from the Atlantic to Asia." },
+  { y:1781, s:1781.0, cat:"war", t:"Yorktown", why:"Cornwallis surrendered a British army to Washington and the French in Virginia. The Company then hired the very same Cornwallis to make sure nothing like it happened in India.", tie:"Tipu humbled by Cornwallis (1792)", link:1792.0 },
+  { y:1789, s:1789.0, cat:"europe", t:"The French Revolution", why:"Revolution convulsed France and echoed across the world. In Mysore, Tipu Sultan planted a 'liberty tree', styled himself Citizen Tipu and sought a French alliance against the Company." },
+  { y:1799, s:1799.3, cat:"europe", t:"Napoleon seizes power", why:"Napoleon, fresh from invading Egypt and openly dreaming of India, made a France-friendly Tipu intolerable to London. Wellesley stormed Seringapatam the same year.", tie:"Seringapatam (1799)", link:1799.0 },
+  { y:1803, s:1803.3, cat:"america", t:"The Louisiana Purchase", why:"As the young United States doubled its size westward, the Company completed its conquest of Hindustan eastward. Two continental empires took shape in a single year.", tie:"The Company takes Delhi (1803)", link:1803.0 },
+];
+
+/* ============================================================
+   RENDERERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+function esc(x){ return x; }
+
+/* ----- Timeline ----- */
+let activeTheme = null;
+function buildThemeBar(){
+  const bar = $("#themebar");
+  let h = "";
+  THEME_ORDER.forEach(k=>{
+    const t = THEMES[k];
+    h += `<span class="chip" data-theme="${k}" style="--c:${t.color}"><span class="dot" style="background:${t.color}"></span>${t.name}</span>`;
+  });
+  h += `<span class="chip clearchip" id="clearTheme" style="display:none">&#10005; Clear filter</span>`;
+  bar.innerHTML = h;
+  bar.querySelectorAll(".chip[data-theme]").forEach(c=>{
+    c.onclick = ()=> setTheme(c.dataset.theme === activeTheme ? null : c.dataset.theme);
+  });
+  $("#clearTheme").onclick = ()=> setTheme(null);
+}
+function setTheme(k){
+  activeTheme = k;
+  const bar = $("#themebar");
+  bar.querySelectorAll(".chip[data-theme]").forEach(c=>{
+    const on = c.dataset.theme === k;
+    c.classList.toggle("on", on);
+    c.style.color = on ? THEMES[k].color : "";
+    c.style.borderColor = on ? THEMES[k].color : "";
+  });
+  $("#clearTheme").style.display = k ? "inline-flex" : "none";
+  const essay = $("#themeEssay");
+  if(k){
+    const t = THEMES[k];
+    essay.classList.remove("hidden");
+    essay.style.borderLeftColor = t.color;
+    essay.innerHTML = `<span class="lead" style="color:${t.color}">${t.name} &mdash; ${t.thesis}</span>${t.essay}`;
+  } else { essay.classList.add("hidden"); }
+  document.querySelectorAll("#timeline .ev").forEach(ev=>{
+    const ths = ev.dataset.themes.split(",");
+    ev.classList.toggle("dimmed", k && !ths.includes(k));
+  });
+}
+function buildTimeline(){
+  const el = $("#timeline");
+  const items = EVENTS.slice().sort((a,b)=>a.s-b.s);
+  const eras = ERAS.slice().sort((a,b)=>a.from-b.from);
+  let h = "", ei = 0;
+  items.forEach(ev=>{
+    while(ei < eras.length && ev.y >= eras[ei].from){
+      h += `<div class="era">${eras[ei].label}</div>`; ei++;
+    }
+    const first = THEMES[ev.th[0]].color;
+    const tags = ev.th.map(k=>`<span class="tag" style="color:${THEMES[k].color};border-color:${THEMES[k].color}">${THEMES[k].name}</span>`).join("");
+    h += `<div class="ev" data-themes="${ev.th.join(",")}" data-year="${ev.s}">
+      <span class="node" style="background:${first};box-shadow:0 0 0 2px ${first}"></span>
+      <div class="card">
+        <span class="ch">${ev.ch}</span>
+        <span class="yr">${ev.y}</span><span class="ttl">${ev.t}</span>
+        <div class="tags">${tags}</div>
+        <div class="why">${ev.why}</div>
+      </div></div>`;
+  });
+  el.innerHTML = h;
+  el.querySelectorAll(".ev").forEach(ev=>{
+    ev.onclick = ()=> ev.classList.toggle("open");
+  });
+}
+
+/* ----- Wider World ----- */
+let activeWCat = null;
+function buildWCatBar(){
+  const bar = $("#wcatbar");
+  let h = "";
+  Object.keys(WCATS).forEach(k=>{
+    h += `<span class="chip" data-wcat="${k}"><span class="dot" style="background:${WCATS[k].color}"></span>${WCATS[k].name}</span>`;
+  });
+  h += `<span class="chip clearchip" id="clearWCat" style="display:none">&#10005; Clear</span>`;
+  bar.innerHTML = h;
+  bar.querySelectorAll(".chip[data-wcat]").forEach(c=>{
+    c.onclick = ()=> setWCat(c.dataset.wcat === activeWCat ? null : c.dataset.wcat);
+  });
+  $("#clearWCat").onclick = ()=> setWCat(null);
+}
+function setWCat(k){
+  activeWCat = k;
+  $("#wcatbar").querySelectorAll(".chip[data-wcat]").forEach(c=>{
+    const on = c.dataset.wcat === k;
+    c.classList.toggle("on", on);
+    c.style.color = on ? WCATS[k].color : "";
+    c.style.borderColor = on ? WCATS[k].color : "";
+  });
+  $("#clearWCat").style.display = k ? "inline-flex" : "none";
+  document.querySelectorAll("#worldline .wev.w").forEach(w=>{
+    w.classList.toggle("dimmed", k && w.dataset.wcat !== k);
+  });
+}
+function buildWorld(){
+  // anchor Company events on the left, world events on the right, merged by date
+  const anchors = EVENTS.filter(e=>[1599.7,1707.0,1757.0,1772.0,1792.0,1799.0,1803.0].includes(e.s))
+    .map(e=>({side:"p", y:e.y, s:e.s, t:e.t, why:e.why.length>150?e.why.slice(0,150)+"…":e.why, link:e.s}));
+  const world = WORLD.map(w=>({side:"w", ...w}));
+  const rows = anchors.concat(world).sort((a,b)=>a.s-b.s);
+  let h = "";
+  rows.forEach(r=>{
+    if(r.side==="p"){
+      h += `<div class="wrow p"><span class="dot"></span>
+        <div class="wev pana" data-jump="${r.link}">
+          <span class="yr">${r.y}</span> &middot; <span class="ttl">${r.t}</span>
+          <div class="why">${r.why}</div>
+        </div></div>`;
+    } else {
+      const c = WCATS[r.cat];
+      h += `<div class="wrow w"><span class="dot"></span>
+        <div class="wev w" data-wcat="${r.cat}" style="border-left:3px solid ${c.color}">
+          <span class="yr" style="color:${c.color}">${r.y}</span> &middot; <span class="ttl">${r.t}</span>
+          <div class="why">${r.why}</div>
+          ${r.tie?`<span class="tie" data-jump="${r.link}">&#10148; In the book: ${r.tie}</span>`:""}
+        </div></div>`;
+    }
+  });
+  $("#worldline").innerHTML = h;
+  document.querySelectorAll("#worldline [data-jump]").forEach(el=>{
+    el.onclick = (e)=>{ e.stopPropagation(); jumpToTimeline(parseFloat(el.dataset.jump)); };
+  });
+}
+function jumpToTimeline(s){
+  document.querySelector('nav button[data-tab="timeline"]').click();
+  setTimeout(()=>{
+    const ev = document.querySelector(`#timeline .ev[data-year="${s}"]`);
+    if(ev){ ev.classList.add("open","flash"); ev.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(()=>ev.classList.remove("flash"),1600); }
+  }, 120);
+}
+
+/* ============================================================
+   THE POWERS
+   ============================================================ */
+const POWERS = [
+  { name:"The East India Company", role:"The corporation", key:true,
+    body:"A joint-stock company chartered in London in 1600, run by a Court of Directors and traded on the exchange. It existed to enrich its shareholders. From a few coastal warehouses it built a private army that, by 1803, numbered nearly 200,000, twice the size of the British Crown's, and ruled most of the subcontinent.",
+    people:[["Robert Clive","1725–74","won Bengal at Plassey; grew hugely rich"],["Warren Hastings","1732–1818","first Governor-General; later impeached"],["Lord Cornwallis","1738–1805","reformer; humbled Tipu in 1792"],["Richard Wellesley","1760–1842","conquered more of India than Napoleon did of Europe"]] },
+  { name:"The Mughal Empire", role:"The crumbling superpower", key:true,
+    body:"Once the ruler of nearly all India and a quarter of the world's manufacturing. After Aurangzeb's death in 1707 and Nader Shah's sack of Delhi in 1739, the throne became a prize passed among warlords. Its emperors ended as puppets of whoever held Delhi, including, at the last, the Company.",
+    people:[["Aurangzeb","1618–1707","last strong emperor; overreached in the Deccan"],["Shah Alam II","1728–1806","the book's tragic centre; blinded, but never gave up"],["Mirza Najaf Khan","d.1782","the general who nearly rebuilt the empire"]] },
+  { name:"The Marathas", role:"The Hindu confederacy",
+    body:"The great Hindu power risen from the Deccan, a loose confederacy of chiefs that at its height dominated central India and 'protected' the Mughal emperor himself. Their fatal flaw was disunity: rival houses that the Company defeated one at a time in 1803.",
+    people:[["Mahadji Scindia","1730–94","most powerful man in north India for 20 years"],["Nana Phadnavis","1742–1800","'the Maratha Machiavelli'; saw the Company threat early"],["Peshwa Baji Rao II","1775–1851","the last Peshwa; signed away Maratha independence"]] },
+  { name:"Mysore", role:"The southern challenger",
+    body:"The Company's most modern and dangerous Indian rival: an efficient, centralised state with an army drilled on French lines, field rockets and disciplined infantry. It beat the Company badly at Pollilur in 1780 before being crushed in 1799.",
+    people:[["Haidar Ali","d.1782","soldier who seized Mysore and learned European war"],["Tipu Sultan","1750–99","'the Tiger of Mysore'; sought a French alliance"]] },
+  { name:"Hyderabad", role:"The Deccan survivor",
+    body:"The Nizam's dominion, largest of the Mughal successor states, and the great survivor of the age. It stayed in the game by always joining the winning side, siding with the Company against Mysore and the Marathas, and so outlasted them all.",
+    people:[["The Nizam","—","hereditary ruler of Hyderabad"],["Michel Raymond","1755–98","French mercenary who drilled the Nizam's battalions"]] },
+  { name:"Bengal", role:"The golden province",
+    body:"The richest province in India, and the Company's first great prize. Its independent nawabs ruled a dazzling court at Murshidabad, until 1756, when the Company began making and unmaking them at will (see 'Bengal's Nawabs').",
+    people:[["Aliverdi Khan","1671–1756","last nawab to rule Bengal on his own terms"],["Siraj ud-Daula","1733–57","stormed Calcutta; lost all at Plassey"],["Mir Qasim","d.1763","the puppet who rebelled, and lost at Buxar"]] },
+  { name:"Awadh (Oudh)", role:"The northern buffer",
+    body:"A wealthy successor state around Lucknow. Defeated alongside the Mughal emperor at Buxar in 1764, it was then kept alive as a client buffer state, protected by Company troops and steadily milked for subsidies.",
+    people:[["Shuja ud-Daula","1732–74","giant of a man; beaten at Buxar, then Company ally"]] },
+  { name:"The Rohillas", role:"The Afghan freebooters",
+    body:"Pashtun warlords settled north of Delhi who preyed on the enfeebled Mughal court. One of them committed the book's most notorious atrocity: the blinding of the emperor Shah Alam.",
+    people:[["Najib ud-Daula","d.1770","horse-dealer turned Governor of Delhi"],["Ghulam Qadir","c.1765–87","sacked Delhi and blinded Shah Alam in 1787"]] },
+  { name:"The Jagat Seths", role:"The bankers",
+    body:"The immensely rich Marwari banking house of Bengal, so powerful contemporaries called them 'the Rothschilds of India'. Their money financed the conspiracy that toppled Siraj ud-Daula at Plassey. Whoever the Seths backed tended to win.",
+    people:[["The Jagat Seth family","—","financiers of coups and of the Company alike"]] },
+  { name:"The French", role:"The defeated European rivals",
+    body:"The Company's great European competitor. Dupleix pioneered the disciplined sepoy army that the British then perfected. France lost the Carnatic Wars, then kept a hand in the game through mercenary generals who drilled the armies of Mysore and the Marathas.",
+    people:[["Joseph Dupleix","1697–1764","invented the model, then lost the south to Clive"],["Benoît de Boigne","—","Savoyard who built Scindia's modern army"]] },
+];
+function buildPowers(){
+  let h = "";
+  POWERS.forEach(p=>{
+    const ppl = p.people.map(x=>`<div><b>${x[0]}</b> <span class="yr">${x[1]}</span> &mdash; ${x[2]}</div>`).join("");
+    h += `<div class="pcard ${p.key?'key':''}">
+      <h3>${p.name}</h3>
+      <div class="role">${p.role}</div>
+      <div class="body">${p.body}</div>
+      <div class="people">${ppl}</div>
+    </div>`;
+  });
+  $("#powers").innerHTML = h;
+}
+
+/* ============================================================
+   BENGAL'S NAWABS (the puppet chain)
+   ============================================================ */
+const NAWAB_C = { free:"#6f9d6a", puppet:"var(--gold)", rebel:"var(--war)", figure:"#8a7f6c" };
+const NAWABS = [
+  { name:"Aliverdi Khan", reign:"1740–1756", type:"free", tag:"Independent",
+    why:"Seized Bengal in a coup financed by the Jagat Seth bankers, then ruled it as a strong, effectively independent state, holding off both the Marathas and the Company. The last Nawab of Bengal to rule on his own terms." },
+  { name:"Siraj ud-Daula", reign:"1756–1757", type:"rebel", tag:"Deposed at Plassey",
+    why:"Aliverdi's grandson. He stormed the Company's Calcutta and packed prisoners into the 'Black Hole'. Within a year Clive bought off his own commander, Mir Jafar; his vast army barely fought at Plassey. He fled the field and was murdered days later." },
+  { name:"Mir Jafar", reign:"1757–1760", type:"puppet", tag:"Installed by Clive",
+    why:"The commander who betrayed Siraj, rewarded with the throne as the Company's first Bengal puppet. Clive called him 'a prince of little capacity'. He and his backers paid enormous 'presents' to the Company and its officers, the plunder that made the nabobs rich." },
+  { name:"Mir Qasim", reign:"1760–1763", type:"rebel", tag:"Installed, then rebelled",
+    why:"The Company deposed Mir Jafar for his abler son-in-law, who paid again for the throne. But Mir Qasim built a modern army, moved his capital, and resisted the Company men's abuse of duty-free trade passes. War followed; he was beaten and fled." },
+  { name:"Mir Jafar (again)", reign:"1763–1765", type:"puppet", tag:"Reinstalled",
+    why:"The Company simply put the pliable Mir Jafar back on the throne. By now the pretence was thin: the Nawab of Bengal was openly a Company appointee, kept for the revenue his name could authorise." },
+  { name:"Najm ud-Daula and after", reign:"1765 onward", type:"figure", tag:"A pensioned figurehead",
+    why:"After the Diwani of August 1765, the Company collected Bengal's taxes itself. The nawabs kept the title, the palace and a pension, and lost everything else. The richest throne in India had been quietly emptied of power." },
+];
+function buildNawabs(){
+  let h = `<div class="stageinfo" style="margin-bottom:16px"><h4>Each coup, a transaction</h4><p>Dalrymple's Bengal is where the Company learned that it was cheaper to rent a ruler than to be one. Every change of nawab came with a fresh round of 'presents', treaties and trading privileges. The revenue of the richest province on earth was pledged, again and again, to a corporation, until the corporation stopped bothering with a middleman.</p></div>`;
+  h += `<div style="position:relative;padding-left:22px;">`;
+  NAWABS.forEach((n,i)=>{
+    const c = NAWAB_C[n.type];
+    h += `<div style="position:relative;margin-bottom:14px;border:1px solid var(--line);border-left:4px solid ${c};background:var(--panel);border-radius:8px;padding:12px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+        <div><span style="font-family:'Cinzel',serif;font-size:19px;color:var(--ink)">${n.name}</span>
+        <span style="color:var(--gold);font-size:14px;margin-left:8px">${n.reign}</span></div>
+        <span style="font-size:12.5px;color:${c};border:1px solid ${c};border-radius:11px;padding:2px 10px;">${n.tag}</span>
+      </div>
+      <div style="color:var(--ink-dim);font-size:16.5px;margin-top:7px">${n.why}</div>
+    </div>`;
+    if(i < NAWABS.length-1) h += `<div style="text-align:center;color:var(--gold);font-size:18px;margin:-8px 0 6px;">&#8595;</div>`;
+  });
+  h += `</div>`;
+  h += `<div class="legend"><span><i style="background:${NAWAB_C.free}"></i> Independent</span><span><i style="background:var(--gold)"></i> Company puppet</span><span><i style="background:${NAWAB_C.rebel}"></i> Turned on the Company</span><span><i style="background:${NAWAB_C.figure}"></i> Powerless figurehead</span></div>`;
+  $("#nawabs").innerHTML = h;
+}
+
+/* ============================================================
+   SHARED SLIDER CONTROL
+   ============================================================ */
+function mkSlider(ctrlSel, chipSel, labels, cur, cb){
+  const c = $(ctrlSel);
+  c.innerHTML = `<button class="stepbtn" data-d="-1">&#9664;</button>
+    <input type="range" min="0" max="${labels.length-1}" value="${cur}" step="1">
+    <button class="stepbtn" data-d="1">&#9654;</button>
+    <span class="stageyear"></span>`;
+  const range = c.querySelector("input"), yr = c.querySelector(".stageyear"), chips = $(chipSel);
+  chips.innerHTML = labels.map((l,i)=>`<span class="yrchip" data-i="${i}">${l}</span>`).join("");
+  function set(i){ i=Math.max(0,Math.min(labels.length-1,i)); range.value=i; yr.textContent=labels[i];
+    chips.querySelectorAll(".yrchip").forEach((ch,j)=>ch.classList.toggle("on",j===i)); cb(i); }
+  c.querySelectorAll(".stepbtn").forEach(b=>b.onclick=()=>set((+range.value)+(+b.dataset.d)));
+  range.oninput=()=>set(+range.value);
+  chips.querySelectorAll(".yrchip").forEach(ch=>ch.onclick=()=>set(+ch.dataset.i));
+  set(cur);
+}
+
+/* ============================================================
+   THE COMPANY'S REACH  (schematic India map)
+   ============================================================ */
+const INDIA = "M210,74 C252,66 300,90 340,120 C372,142 402,150 404,174 C406,198 388,212 396,238 C402,270 360,300 346,352 C332,406 302,456 270,520 C260,552 250,586 244,606 C239,584 232,546 224,512 C210,470 196,430 182,388 C172,356 150,340 120,320 C96,306 78,300 84,282 C92,262 120,258 132,240 C140,220 128,198 140,176 C152,150 168,120 176,104 C182,88 196,78 210,74 Z";
+const STAGE_YEARS = [1615,1690,1757,1765,1792,1799,1803];
+const MAP_STAGES = [
+  { yr:"1615", t:"A licensed trader", x:"One factory at Surat, held by grace of the Mughal emperor. The Company is a supplicant at the edge of a superpower that makes a quarter of everything on earth." },
+  { yr:"1690", t:"Three coastal cities", x:"Fortified ports at Madras, Bombay and Calcutta, but not an inch of the interior. Still, in law and in fact, a trading firm." },
+  { yr:"1757", t:"A foothold in Bengal", x:"Plassey delivers a puppet nawab and the wealth of Bengal into Company hands, though not yet formal rule. The transformation from trader to territorial power begins." },
+  { yr:"1765", t:"The Diwani", x:"Shah Alam signs away the right to tax Bengal, Bihar and Orissa. Around this new revenue-empire lies a fragmented India of rival powers: Marathas, Mysore, Hyderabad, Awadh, Rohillas and the Sikhs." },
+  { yr:"1792", t:"Down the eastern coast", x:"The Carnatic and the Northern Circars come under Company control; Cornwallis's alliance forces Tipu to cede half of Mysore." },
+  { yr:"1799", t:"Mysore destroyed", x:"Seringapatam falls and Tipu dies. The whole south and the western coast is now held by the Company or its clients." },
+  { yr:"1803", t:"Paramount power; Delhi taken", x:"Assaye and the fall of Delhi break the Marathas. A private army, twice the size of Britain's, now dominates the subcontinent. Only the Sikh Punjab still stands apart." },
+];
+const MAP_ZONES = [
+  { cx:378,cy:250,rx:30,ry:42,rot:-25,from:2 },
+  { cx:335,cy:215,rx:34,ry:26,rot:0,from:3 },
+  { cx:350,cy:312,rx:22,ry:46,rot:12,from:3 },
+  { cx:300,cy:440,rx:28,ry:54,rot:-8,from:4 },
+  { cx:330,cy:360,rx:20,ry:54,rot:20,from:4 },
+  { cx:268,cy:470,rx:40,ry:44,rot:0,from:5 },
+  { cx:150,cy:330,rx:28,ry:66,rot:-8,from:5 },
+  { cx:250,cy:380,rx:80,ry:72,rot:0,from:6 },
+  { cx:228,cy:176,rx:72,ry:54,rot:0,from:6 },
+];
+const MAP_CITIES = [
+  { name:"Surat", x:118,y:258, side:"l", from:0 },
+  { name:"Bombay", x:132,y:308, side:"l", from:1 },
+  { name:"Madras", x:300,y:452, side:"r", from:1 },
+  { name:"Calcutta", x:380,y:242, side:"r", from:1 },
+];
+const MAP_RIVALS = [
+  { name:"SIKHS", x:150,y:120, goneFrom:99, size:12 },
+  { name:"MUGHAL DELHI", x:224,y:150, goneFrom:6, color:"#9a86c8", size:12 },
+  { name:"ROHILLAS", x:262,y:174, goneFrom:5, size:11 },
+  { name:"AWADH", x:290,y:202, goneFrom:99, size:11, color:"#8a7f6c" },
+  { name:"MARATHAS", x:192,y:342, goneFrom:6, size:16 },
+  { name:"HYDERABAD", x:296,y:402, goneFrom:99, size:12, color:"#8a7f6c" },
+  { name:"MYSORE", x:270,y:474, goneFrom:5, size:13, color:"#b3543f" },
+];
+function renderMap(i){
+  const zones = MAP_ZONES.filter(z=>z.from<=i)
+    .map(z=>`<ellipse cx="${z.cx}" cy="${z.cy}" rx="${z.rx}" ry="${z.ry}" transform="rotate(${z.rot} ${z.cx} ${z.cy})" fill="var(--gold)" opacity="0.32"/>`).join("");
+  const cities = MAP_CITIES.filter(c=>c.from<=i).map(c=>{
+    const lx = c.side==='l'? c.x-8 : c.x+8, anc = c.side==='l'?'end':'start';
+    return `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#efe6d3" stroke="#14100c" stroke-width="1.4"/>
+      <text x="${lx}" y="${c.y+4}" fill="#efe6d3" font-size="12.5" text-anchor="${anc}" style="font-family:Georgia,serif">${c.name}</text>`;
+  }).join("");
+  let rivals = "";
+  if(i>=3){
+    rivals = MAP_RIVALS.map(r=>{
+      const gone = i>=r.goneFrom;
+      const op = gone?0.16:0.9, strike = gone?'text-decoration:line-through;':'';
+      return `<text x="${r.x}" y="${r.y}" fill="${r.color||'#b3a486'}" font-size="${r.size}" text-anchor="middle" opacity="${op}" style="font-family:Cinzel,serif;letter-spacing:1px;${strike}">${r.name}</text>`;
+    }).join("");
+  }
+  const svg = `<svg viewBox="0 0 470 660" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="indiaclip"><path d="${INDIA}"/></clipPath></defs>
+    <text x="440" y="30" fill="#5f97a8" font-size="12" text-anchor="end" opacity=".7" style="font-family:Cinzel,serif;letter-spacing:2px">THE ARABIAN SEA &amp; BAY OF BENGAL</text>
+    <path d="${INDIA}" fill="#241d13" stroke="#8a6d29" stroke-width="1.6"/>
+    <!-- Himalaya -->
+    <path d="M150,108 Q250,84 352,120" fill="none" stroke="#8a6d29" stroke-width="2" stroke-dasharray="2 5" opacity=".8"/>
+    <!-- rivers -->
+    <g clip-path="url(#indiaclip)" stroke="#4a7bab" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round">
+      <path d="M170,150 Q245,155 300,192 T392,244"/>
+      <path d="M152,120 Q128,190 118,262"/>
+      <path d="M250,300 Q262,380 300,452"/>
+    </g>
+    <!-- control stain -->
+    <g clip-path="url(#indiaclip)">${zones}</g>
+    <path d="${INDIA}" fill="none" stroke="#8a6d29" stroke-width="1.6"/>
+    <!-- Sri Lanka -->
+    <ellipse cx="300" cy="612" rx="15" ry="24" fill="#241d13" stroke="#8a6d29" stroke-width="1.4"/>
+    ${rivals}
+    ${cities}
+    <text x="30" y="640" fill="#b3a486" font-size="11" opacity=".7" style="font-family:Georgia,serif;font-style:italic">schematic outline</text>
+  </svg>`;
+  $("#mapsvg").innerHTML = svg;
+  const s = MAP_STAGES[i];
+  $("#mapinfo").innerHTML = `<h4>${s.yr} &mdash; ${s.t}</h4><p>${s.x}</p>`;
+}
+function buildMap(){
+  $("#maplegend").innerHTML = `<span><i style="background:var(--gold);opacity:.5"></i> Company control or dominance</span>
+    <span><i style="background:#efe6d3;border-radius:50%"></i> Company city</span>
+    <span style="color:#b3a486">Rival powers in <span style="font-family:Cinzel,serif">SMALL CAPS</span></span>`;
+  mkSlider("#mapctrls","#mapchips", STAGE_YEARS.map(String), 0, renderMap);
+}
+
+/* ============================================================
+   BATTLES
+   ============================================================ */
+const SIDEC = { A:"#4a7bab", B:"#b3543f", C:"#6f9d6a", D:"#c9a24a" };
+const BATTLES = [
+  { name:"Plassey", year:1757, sub:"Clive wins Bengal by bribe, not battle",
+    legend:{A:"Company (Clive)",B:"Siraj ud-Daula",D:"Mir Jafar (defecting)"},
+    terrain:[
+      {t:"river",d:"M70,40 Q95,150 80,250 Q70,330 95,370"},
+      {t:"label",x:70,y:30,text:"R. Bhagirathi",anc:"start",c:"#5f97a8"},
+      {t:"grove",x:300,y:220,rx:70,ry:38},
+      {t:"label",x:300,y:222,text:"mango grove",anc:"middle",c:"#6f9d6a"},
+      {t:"town",x:250,y:60,w:120,h:26,label:"Siraj's entrenched camp"},
+    ],
+    phases:[
+      { title:"Dawn: the armies form up", text:"Clive's 3,000 shelter by the mango grove. Siraj's 50,000 pour out of the camp, but a third of them, Mir Jafar's contingent, have been secretly bought and hang back.",
+        units:[{s:"A",x:250,y:250,label:"Clive"},{s:"B",x:300,y:120,label:"Siraj"},{s:"B",x:380,y:140,label:"guns"},{s:"D",x:470,y:180,label:"Mir Jafar"}],
+        arrows:[{d:"M300,140 Q290,180 270,215",s:"B"}] },
+      { title:"A downpour saves the Company", text:"Rain soaks Siraj's exposed powder and silences his French-manned guns; the Company keeps its ammunition dry under tarpaulins. Siraj's loyal general Mir Madan is killed by a cannonball, and the attack falters.",
+        units:[{s:"A",x:260,y:245,label:"Clive"},{s:"B",x:315,y:160,label:"guns wet"},{s:"B",x:360,y:140,label:"Siraj"},{s:"D",x:470,y:180,label:"Mir Jafar"}],
+        arrows:[{d:"M300,175 Q285,205 272,225",s:"B"},{d:"M470,185 L470,185",s:"D"}] },
+      { title:"Mir Jafar sits still; the rout", text:"With his commander refusing to move and his hero dead, the panicked Siraj flees on a camel. His huge army dissolves. Clive has won the richest province in India for the price of a conspiracy.",
+        units:[{s:"A",x:300,y:200,label:"Clive advances"},{s:"B",x:380,y:90,label:"Siraj flees"},{s:"D",x:470,y:180,label:"Mir Jafar (idle)"}],
+        arrows:[{d:"M300,235 Q320,180 340,140",s:"A"},{d:"M360,120 Q400,80 440,60",s:"B"}] },
+    ] },
+  { name:"Buxar", year:1764, sub:"Three Mughal armies fail to expel the Company",
+    legend:{A:"Company (Munro)",B:"Mughal / Awadh / Mir Qasim"},
+    terrain:[
+      {t:"river",d:"M60,80 Q120,90 200,80 Q320,68 460,86"},
+      {t:"label",x:70,y:66,text:"R. Ganges",anc:"start",c:"#5f97a8"},
+      {t:"town",x:70,y:300,w:90,h:26,label:"Buxar"},
+    ],
+    phases:[
+      { title:"Three armies against one", text:"The emperor Shah Alam, Shuja ud-Daula of Awadh and the deposed Mir Qasim combine, perhaps 40,000 men, to drive the Company out. Munro has barely 7,000, dug in near Buxar.",
+        units:[{s:"A",x:150,y:300,label:"Munro 7,000"},{s:"B",x:300,y:150,label:"Shah Alam"},{s:"B",x:380,y:170,label:"Shuja"},{s:"B",x:340,y:220,label:"Mir Qasim"}],
+        arrows:[{d:"M330,190 Q260,240 200,285",s:"B"}] },
+      { title:"Disunity in the confederacy", text:"The three allies distrust one another; Shah Alam is half a hostage of Shuja, and their contingents attack piecemeal rather than together, throwing away their advantage in numbers.",
+        units:[{s:"A",x:180,y:290,label:"Company line"},{s:"B",x:300,y:150,label:"attacks piecemeal"},{s:"B",x:400,y:190,label:"holds back"}],
+        arrows:[{d:"M300,175 Q260,225 215,275",s:"B"}] },
+      { title:"Company volleys break them", text:"Disciplined musketry and artillery shatter the disjointed assaults. In a short, bloody fight the confederates rout across the Ganges. Buxar, more than Plassey, makes the Company the master of north-east India.",
+        units:[{s:"A",x:260,y:230,label:"Company advances"},{s:"B",x:360,y:110,label:"rout"},{s:"B",x:420,y:130,label:"flee N"}],
+        arrows:[{d:"M210,285 Q280,230 330,180",s:"A"},{d:"M340,150 Q390,110 440,95",s:"B"}] },
+    ] },
+  { name:"Panipat", year:1761, sub:"The Maratha bid to inherit the empire is crushed",
+    legend:{C:"Marathas",B:"Ahmad Shah Durrani (Afghans)"},
+    terrain:[
+      {t:"town",x:250,y:40,w:110,h:26,label:"Panipat"},
+      {t:"label",x:305,y:360,text:"the Doab plain",anc:"middle",c:"#8a7f6c"},
+    ],
+    phases:[
+      { title:"The Marathas hemmed in", text:"A vast Maratha army, with its camp followers, is encircled north of Delhi and its supply lines cut by Durrani's Afghans. Starving, it must break out or die.",
+        units:[{s:"C",x:280,y:180,label:"Marathas (surrounded)"},{s:"B",x:150,y:120,label:"Afghans"},{s:"B",x:430,y:130,label:"Afghans"},{s:"B",x:290,y:300,label:"Afghan cavalry"}],
+        arrows:[] },
+      { title:"The desperate breakout", text:"The Marathas attack at dawn and at first drive the Afghan centre back. For a few hours the day hangs in the balance.",
+        units:[{s:"C",x:280,y:150,label:"Maratha assault"},{s:"B",x:200,y:150,label:"centre bends"},{s:"B",x:290,y:300,label:"reserve"}],
+        arrows:[{d:"M280,175 Q240,160 205,150",s:"C"}] },
+      { title:"Afghan guns and horse win the day", text:"Durrani commits his reserve of heavy cavalry and swivel-guns. The exhausted Marathas break; tens of thousands die. The one Indian power that might have filled the Mughal vacuum is gutted, three years before Buxar.",
+        units:[{s:"C",x:300,y:110,label:"Marathas break"},{s:"B",x:250,y:200,label:"Afghan charge"},{s:"B",x:360,y:240,label:"pursuit"}],
+        arrows:[{d:"M260,200 Q290,150 310,120",s:"B"}] },
+    ] },
+  { name:"Pollilur", year:1780, sub:"Mysore inflicts the Company's worst defeat",
+    legend:{A:"Company (Baillie)",B:"Mysore (Haidar & Tipu)"},
+    terrain:[
+      {t:"label",x:305,y:360,text:"dry watercourse",anc:"middle",c:"#5f97a8"},
+      {t:"river",d:"M120,340 Q250,320 420,344"},
+    ],
+    phases:[
+      { title:"Baillie's column isolated", text:"A Company detachment under Colonel Baillie is caught in the open by Haidar Ali and Tipu Sultan, whose cavalry and French-drilled infantry vastly outnumber it. Baillie forms a square.",
+        units:[{s:"A",x:280,y:220,label:"Baillie (square)"},{s:"B",x:150,y:150,label:"Tipu's horse"},{s:"B",x:420,y:160,label:"Mysore infantry"},{s:"B",x:290,y:110,label:"rockets"}],
+        arrows:[{d:"M170,165 Q225,195 262,212",s:"B"},{d:"M400,175 Q345,200 305,215",s:"B"}] },
+      { title:"Rockets ignite the tumbrils", text:"Mysore's iron-cased rockets, a technology the Company had never faced, set off Baillie's ammunition wagons. The explosions tear the square open.",
+        units:[{s:"A",x:280,y:225,label:"square breached"},{s:"B",x:200,y:170,label:"charge"},{s:"B",x:360,y:175,label:"charge"},{s:"D",x:285,y:150,label:"tumbrils explode"}],
+        arrows:[{d:"M210,185 Q250,205 268,218",s:"B"},{d:"M350,185 Q315,205 298,218",s:"B"}] },
+      { title:"Annihilation", text:"Baillie's force is destroyed; the survivors, including a young Arthur Wellesley's future comrades, are marched into captivity at Seringapatam. It is the heaviest blow the Company suffers in India, and proof its rise was never certain.",
+        units:[{s:"A",x:285,y:225,label:"destroyed"},{s:"B",x:230,y:200,label:"Mysore"},{s:"B",x:340,y:200,label:"Mysore"}],
+        arrows:[] },
+    ] },
+  { name:"Seringapatam", year:1799, sub:"Tipu Sultan falls in the breach",
+    legend:{A:"Company & allies",B:"Mysore (Tipu)"},
+    terrain:[
+      {t:"river",d:"M60,120 Q200,150 250,120 Q300,90 300,180 Q300,300 250,300 Q160,300 60,340"},
+      {t:"label",x:70,y:110,text:"R. Cauvery",anc:"start",c:"#5f97a8"},
+      {t:"town",x:210,y:190,w:110,h:70,label:"Seringapatam (island fort)"},
+    ],
+    phases:[
+      { title:"The siege", text:"Wellesley's and Harris's armies invest Tipu's island capital in the Cauvery, and heavy batteries pound one stretch of the western wall day after day.",
+        units:[{s:"A",x:110,y:230,label:"batteries"},{s:"A",x:110,y:300,label:"storming column"},{s:"B",x:250,y:225,label:"Tipu's walls"}],
+        arrows:[{d:"M150,235 L205,235",s:"A"}] },
+      { title:"The breach", text:"A gap is blown in the wall. At midday, when the defenders least expect it, the storming column rushes the river and swarms up the rubble.",
+        units:[{s:"A",x:150,y:260,label:"assault"},{s:"B",x:255,y:210,label:"defenders"},{s:"B",x:270,y:250,label:"Tipu"}],
+        arrows:[{d:"M165,255 Q200,240 225,232",s:"A"}] },
+      { title:"Tipu falls", text:"Fighting at the breach among his own guards, Tipu Sultan is shot and killed. Mysore, the Company's most dangerous rival, is destroyed and French hopes in the south end with him.",
+        units:[{s:"A",x:230,y:225,label:"inside the fort"},{s:"B",x:265,y:250,label:"Tipu killed"}],
+        arrows:[{d:"M200,235 Q235,240 258,245",s:"A"}] },
+    ] },
+  { name:"Assaye", year:1803, sub:"Wellesley's outnumbered gamble breaks the Marathas",
+    legend:{A:"Company (Wellesley)",B:"Scindia's Marathas"},
+    terrain:[
+      {t:"river",d:"M40,300 Q200,280 460,300"},
+      {t:"river",d:"M40,150 Q200,135 460,150"},
+      {t:"label",x:60,y:140,text:"R. Kaitna",anc:"start",c:"#5f97a8"},
+      {t:"label",x:60,y:318,text:"R. Juah",anc:"start",c:"#5f97a8"},
+      {t:"town",x:360,y:200,w:80,h:24,label:"Assaye"},
+    ],
+    phases:[
+      { title:"Outnumbered, Wellesley finds a ford", text:"Wellesley has perhaps 7,000 men; Scindia's Maratha army, with over 100 guns and de Boigne-trained infantry, numbers many times more, drawn up behind the River Kaitna.",
+        units:[{s:"A",x:140,y:360,label:"Wellesley 7,000"},{s:"B",x:300,y:210,label:"Maratha line"},{s:"B",x:400,y:230,label:"100+ guns"}],
+        arrows:[] },
+      { title:"Crossing between the rivers", text:"Guessing that two villages on opposite banks must be linked by a ford, Wellesley crosses where no crossing is marked and forms up in the narrow neck between the two rivers, turning the Maratha flank.",
+        units:[{s:"A",x:230,y:250,label:"crosses ford"},{s:"B",x:330,y:205,label:"wheels to face"}],
+        arrows:[{d:"M160,350 Q200,300 225,262",s:"A"}] },
+      { title:"A bloody victory", text:"In savage fighting the Company infantry overrun the Maratha guns, whose crews fight to the last. Wellesley loses a third of his force but wins the field. With Lake taking Delhi the same season, Maratha power is broken.",
+        units:[{s:"A",x:300,y:220,label:"overruns guns"},{s:"B",x:390,y:190,label:"Marathas fall back"}],
+        arrows:[{d:"M245,250 Q290,235 320,222",s:"A"}] },
+    ] },
+];
+let curBattle=0, curPhase=0;
+function battleTerrain(ter){
+  return ter.map(o=>{
+    if(o.t==="river") return `<path d="${o.d}" fill="none" stroke="#4a7bab" stroke-width="9" opacity=".4" stroke-linecap="round"/>`;
+    if(o.t==="grove") return `<ellipse cx="${o.x}" cy="${o.y}" rx="${o.rx}" ry="${o.ry}" fill="#6f9d6a" opacity=".22"/>`;
+    if(o.t==="town") return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4" fill="#2a2117" stroke="#8a6d29" stroke-width="1.2"/><text x="${o.x+o.w/2}" y="${o.y-6}" fill="#b3a486" font-size="11" text-anchor="middle" style="font-family:Georgia,serif">${o.label}</text>`;
+    if(o.t==="label") return `<text x="${o.x}" y="${o.y}" fill="${o.c||'#b3a486'}" font-size="12" text-anchor="${o.anc||'start'}" style="font-family:Georgia,serif;font-style:italic">${o.text}</text>`;
+    return "";
+  }).join("");
+}
+function battleUnit(u){
+  const c = SIDEC[u.s];
+  return `<g class="unit"><rect x="${u.x-26}" y="${u.y-11}" width="52" height="22" rx="4" fill="${c}" opacity=".9" stroke="#14100c" stroke-width="1"/>
+    <text x="${u.x}" y="${u.y+4}" fill="#fff" font-size="10.5" text-anchor="middle" style="font-family:Georgia,serif">${u.label}</text></g>`;
+}
+function renderBattle(){
+  const b = BATTLES[curBattle], ph = b.phases[curPhase];
+  const markers = Object.keys(SIDEC).map(k=>`<marker id="ar${k}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="${SIDEC[k]}"/></marker>`).join("");
+  const arrows = ph.arrows.map(a=>`<path class="arrow" d="${a.d}" fill="none" stroke="${SIDEC[a.s]}" stroke-width="3" stroke-linecap="round" marker-end="url(#ar${a.s})" opacity=".9"/>`).join("");
+  const units = ph.units.map(battleUnit).join("");
+  const svg = `<svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>${markers}</defs>
+    ${battleTerrain(b.terrain)}
+    ${arrows}
+    ${units}
+  </svg>`;
+  $("#btlsvg").innerHTML = svg;
+  $("#btlinfo").innerHTML = `<h4>${b.name}, ${b.year} &mdash; ${ph.title}</h4><p>${ph.text}</p>`;
+  const leg = Object.keys(b.legend).map(k=>`<span><i style="background:${SIDEC[k]}"></i> ${b.legend[k]}</span>`).join("");
+  $("#btllegend").innerHTML = leg;
+  // phase stepper
+  $("#btlctrls").innerHTML = `<button class="stepbtn" id="bprev">&#9664;</button>
+    <span class="stageyear" style="min-width:120px;font-size:15px">Phase ${curPhase+1} / ${b.phases.length}</span>
+    <button class="stepbtn" id="bnext">&#9654;</button>`;
+  $("#bprev").onclick=()=>{ curPhase=Math.max(0,curPhase-1); renderBattle(); };
+  $("#bnext").onclick=()=>{ curPhase=Math.min(b.phases.length-1,curPhase+1); renderBattle(); };
+}
+function buildBattles(){
+  $("#btlpick").innerHTML = BATTLES.map((b,i)=>`<span class="yrchip" data-i="${i}">${b.name} <span style="opacity:.7">${b.year}</span></span>`).join("");
+  $("#btlpick").querySelectorAll(".yrchip").forEach(ch=>ch.onclick=()=>{
+    curBattle=+ch.dataset.i; curPhase=0;
+    $("#btlpick").querySelectorAll(".yrchip").forEach((c,j)=>c.classList.toggle("on",j===curBattle));
+    renderBattle();
+  });
+  $("#btlpick").querySelector(".yrchip").classList.add("on");
+  renderBattle();
+}
+
+/* ============================================================
+   WHO RULES INDIA?
+   ============================================================ */
+const PACTORS = {
+  mughal:  { name:"Mughal Emperor", x:300,y:90,  color:"#9a86c8", on:"the aura of legitimacy: every conqueror still wanted the emperor's seal, even as his real power vanished." },
+  company: { name:"East India Company", x:470,y:360, color:"#4a7bab", on:"disciplined sepoy armies, naval supply from Britain, and, after 1765, the tax revenues of Bengal." },
+  marathas:{ name:"Marathas", x:180,y:250, color:"#b3543f", on:"cavalry, tribute (chauth) across central India, and, at their height, custody of the emperor himself, undone by their own disunity." },
+  mysore:  { name:"Mysore", x:270,y:400, color:"#c9a24a", on:"a modern, centralised war-state with French drill and rocket artillery." },
+  hyderabad:{ name:"Hyderabad", x:380,y:345, color:"#6f9d6a", on:"survival by diplomacy: always joining the winning side." },
+  bengal:  { name:"Bengal Nawab", x:475,y:200, color:"#c98a4a", on:"the wealth of the richest province, until the Company took first the ruler, then the revenue." },
+  awadh:   { name:"Awadh", x:370,y:175, color:"#8a7f6c", on:"a rich north-Indian state, reduced after Buxar to a protected, subsidised buffer." },
+  afghans: { name:"Afghans", x:150,y:110, color:"#a86a3c", on:"the periodic hammer-blows of invaders from the north-west, Nader Shah and Ahmad Shah Durrani." },
+  seths:   { name:"Jagat Seths", x:500,y:120, color:"#e0c76a", on:"money: the bank that financed coups. Whoever they backed tended to win." },
+  french:  { name:"French", x:560,y:290, color:"#7a90c0", on:"the sepoy-army model and mercenary generals hired out to Indian powers." },
+};
+const PWR_YEARS = ["1700","1739","1757","1765","1780","1799","1803"];
+const PWR = [
+  { cap:"The Mughal peace. The emperor is still the sun of India; his governors in Bengal, Awadh and Hyderabad rule in his name, and the Company is a coastal trader paying for the privilege.",
+    w:{mughal:56,marathas:22,bengal:14,hyderabad:12,awadh:9,mysore:4,company:5,french:4,seths:10,afghans:0},
+    coin:"seths", edges:[["mughal","bengal"],["mughal","hyderabad"],["mughal","awadh"]] },
+  { cap:"Nader Shah's sack of Delhi shatters Mughal power. The provinces go their own way; the Marathas surge; a Persian, then Afghan, hammer falls from the north-west.",
+    w:{mughal:20,marathas:34,bengal:22,hyderabad:20,awadh:16,mysore:8,company:9,french:11,seths:16,afghans:30},
+    coin:"seths", edges:[["afghans","mughal"],["marathas","mughal"]] },
+  { cap:"Plassey. The Jagat Seths finance a coup, the Company installs a puppet nawab in Bengal, and a trading firm becomes a kingmaker.",
+    w:{mughal:12,marathas:40,bengal:20,hyderabad:20,awadh:18,mysore:12,company:18,french:8,seths:22,afghans:32},
+    coin:"seths", edges:[["seths","company"],["company","bengal"]] },
+  { cap:"The Diwani. The Company takes the tax revenues of Bengal, Bihar and Orissa from the defeated emperor, and reduces Awadh to a client. Only the Marathas rival it now.",
+    w:{mughal:10,marathas:40,bengal:6,hyderabad:20,awadh:12,mysore:18,company:36,french:4,seths:12,afghans:18},
+    coin:"company", edges:[["company","mughal"],["company","bengal"],["company","awadh"]] },
+  { cap:"Pollilur. Mysore, drilled on French lines, inflicts the Company's worst defeat. For a moment three great powers, the Company, the Marathas and Mysore, contend for India.",
+    w:{mughal:8,marathas:42,bengal:5,hyderabad:20,awadh:12,mysore:34,company:42,french:12,seths:8,afghans:8},
+    coin:"company", edges:[["mysore","company"],["french","mysore"]] },
+  { cap:"Seringapatam. Mysore is destroyed and Tipu killed; Hyderabad rides with the winner. The Company now overtops every rival but the divided Marathas.",
+    w:{mughal:6,marathas:38,bengal:4,hyderabad:18,awadh:10,mysore:2,company:54,french:4,seths:5,afghans:6},
+    coin:"company", edges:[["company","mysore"],["company","hyderabad"]] },
+  { cap:"Assaye and Delhi. The Marathas are broken and the blind emperor becomes a Company pensioner. A corporation, with an army twice the size of Britain's, is the paramount power of the subcontinent.",
+    w:{mughal:4,marathas:12,bengal:3,hyderabad:14,awadh:8,mysore:4,company:62,french:0,seths:3,afghans:4},
+    coin:"company", edges:[["company","marathas"],["company","mughal"],["company","hyderabad"],["company","awadh"]] },
+];
+let pwrSel=null, curPwr=0;
+function renderPower(i){
+  curPwr=i;
+  const snap=PWR[i], W=snap.w;
+  const markers=`<marker id="pwrar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#c9a24a"/></marker>`;
+  const edges=snap.edges.map(([f,t])=>{
+    const a=PACTORS[f],b=PACTORS[t];
+    return `<line class="edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#c9a24a" stroke-width="2" opacity=".55" marker-end="url(#pwrar)"/>`;
+  }).join("");
+  const circles=Object.keys(PACTORS).map(k=>{
+    const p=W[k]||0; if(p<=0.5) return "";
+    const a=PACTORS[k], r=Math.max(6,Math.sqrt(p)*5.4);
+    const sel = pwrSel===k;
+    return `<g class="actor" style="cursor:pointer" data-k="${k}">
+      <circle cx="${a.x}" cy="${a.y}" r="${r}" fill="${a.color}" opacity="${sel?0.95:0.72}" stroke="${sel?'#fff':'#14100c'}" stroke-width="${sel?2:1}"/>
+      <text x="${a.x}" y="${a.y-r-5}" fill="#efe6d3" font-size="11.5" text-anchor="middle" style="font-family:Cinzel,serif">${a.name}</text>
+      ${k===snap.coin?`<text x="${a.x}" y="${a.y+4}" font-size="14" text-anchor="middle">&#128176;</text>`:""}
+    </g>`;
+  }).join("");
+  const svg=`<svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg"><defs>${markers}</defs>${edges}${circles}</svg>`;
+  $("#pwrsvg").innerHTML=svg;
+  $("#pwrsvg").querySelectorAll(".actor").forEach(g=>g.onclick=()=>{ pwrSel=g.dataset.k; renderPower(curPwr); });
+  let info=`<h4>${PWR_YEARS[i]}</h4><p>${snap.cap}</p>`;
+  if(pwrSel && (W[pwrSel]||0)>0){ const a=PACTORS[pwrSel];
+    info+=`<p style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><b style="color:${a.color}">${a.name}</b> &mdash; power rests on ${a.on}</p>`; }
+  $("#pwrinfo").innerHTML=info;
+}
+function buildPower(){
+  $("#pwrlegend").innerHTML=`<span>Circle size = relative weight</span><span>&#10148; who can compel whom</span><span>&#128176; who pays for the armies</span><span style="opacity:.8">click a circle for what its power rests on</span>`;
+  mkSlider("#pwrctrls","#pwrchips",PWR_YEARS,0,renderPower);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+const nav = document.getElementById('nav');
+const catBtns = Array.from(document.querySelectorAll('#navcats button[data-cat]'));
+const tabBtns = Array.from(document.querySelectorAll('#navtabs button[data-tab]'));
+function showCategory(cat, selectFirst){
+  catBtns.forEach(b=>b.classList.toggle('active', b.dataset.cat===cat));
+  tabBtns.forEach(b=>b.classList.toggle('show', b.dataset.cat===cat));
+  if(selectFirst){
+    const active = tabBtns.find(b=>b.classList.contains('active'));
+    if(!active || active.dataset.cat!==cat){
+      const first = tabBtns.find(b=>b.dataset.cat===cat);
+      if(first) setActiveTab(first);
+    }
+  }
+}
+function setActiveTab(btn){
+  tabBtns.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('visible'));
+  const sec = document.getElementById('tab-'+btn.dataset.tab);
+  if(sec) sec.classList.add('visible');
+}
+nav.addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  if(btn.dataset.tab){ showCategory(btn.dataset.cat,false); setActiveTab(btn); window.scrollTo({top:0}); }
+  else if(btn.dataset.cat){ showCategory(btn.dataset.cat,true); }
+});
+tabBtns.forEach(b=>{ if(b.dataset.cat==='story') b.classList.add('show'); });
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildThemeBar();
+buildTimeline();
+buildWCatBar();
+buildWorld();
+buildPowers();
+buildNawabs();
+buildMap();
+buildBattles();
+buildPower();
+</script>
+</body>
+</html>
